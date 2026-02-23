@@ -18,3 +18,9 @@ module.exports = {
     users = users.filter(u => u.id !== Number(id));
   },
 };
+
+// Pagination support
+module.exports.list = (page = 1, limit = 20) => {
+  const start = (page - 1) * limit;
+  return { users: users.slice(start, start + limit), total: users.length };
+};
