@@ -1,5 +1,5 @@
 const jwt = require('jsonwebtoken');
-const SECRET = process.env.JWT_SECRET || 'dev-secret';
+const SECRET = process.env.JWT_SECRET || 'change-me-in-production';
 
 function authMiddleware(req, res, next) {
   const header = req.headers.authorization;
