@@ -12,7 +12,7 @@ app.use('/api/users', authMiddleware, userRoutes);
 
 app.use((err, req, res, next) => {
   console.error(err.stack);
-  res.status(err.status || 500).json({ error: err.message || 'Internal server error' });
+  res.status(err.status || 500).json({ error: err.message || 'Something went wrong' });
 });
 
 const PORT = process.env.PORT || 3000;
