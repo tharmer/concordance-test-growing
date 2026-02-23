@@ -43,3 +43,9 @@ describe('Email Validation', () => {
   test('accepts valid email', () => expect(validateEmail('a@b.com')).toBe(true));
   test('rejects invalid email', () => expect(validateEmail('invalid')).toBe(false));
 });
+
+describe('Password Validation', () => {
+  const { validatePassword } = require('../src/validators/password');
+  test('accepts strong password', () => expect(validatePassword('12345678')).toBe(true));
+  test('rejects short password', () => expect(validatePassword('123')).toBe(false));
+});
