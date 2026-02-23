@@ -37,3 +37,9 @@ describe('Pagination', () => {
     expect(result).toHaveProperty('users');
   });
 });
+
+describe('Email Validation', () => {
+  const { validateEmail } = require('../src/validators/email');
+  test('accepts valid email', () => expect(validateEmail('a@b.com')).toBe(true));
+  test('rejects invalid email', () => expect(validateEmail('invalid')).toBe(false));
+});
