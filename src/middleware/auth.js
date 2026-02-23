@@ -13,3 +13,4 @@ function authMiddleware(req, res, next) {
 }
 
 module.exports = { authMiddleware };
+// TODO: add role checks
