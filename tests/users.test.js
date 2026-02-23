@@ -29,3 +29,11 @@ describe('User Service', () => {
     expect(userService.findById(user.id)).toBeNull();
   });
 });
+
+describe('Pagination', () => {
+  test('lists users with pagination', () => {
+    const result = require('../src/services/userService').list(1, 10);
+    expect(result).toHaveProperty('total');
+    expect(result).toHaveProperty('users');
+  });
+});
